@@ -16,7 +16,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/us/coverage-compass";
 const assetPath = (path: `/${string}`) => `${basePath}${path}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://coverage-compass.policyengine.org"),
+  metadataBase: new URL("https://policyengine.org"),
   title: "Coverage Compass | PolicyEngine",
   description:
     "See how life events like income changes, pregnancy, or losing employer coverage affect your ACA marketplace premiums, Medicaid eligibility, and CHIP. Model your household free with PolicyEngine.",
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     shortcut: assetPath("/icon.svg"),
   },
   alternates: {
-    canonical: "/",
+    canonical: "https://policyengine.org/us/coverage-compass",
   },
   openGraph: {
     title: "Coverage Compass | PolicyEngine",
     description:
       "See how life events like income changes, pregnancy, or losing employer coverage affect your ACA marketplace premiums, Medicaid eligibility, and CHIP. Model your household free with PolicyEngine.",
     type: "website",
-    url: "/",
+    url: "https://policyengine.org/us/coverage-compass",
     images: [
       {
         url: assetPath("/og-image.png"),
@@ -64,7 +64,7 @@ const jsonLd = {
   name: "Coverage Compass",
   description:
     "See how life events like income changes, pregnancy, or losing employer coverage affect your ACA marketplace premiums, Medicaid eligibility, and CHIP.",
-  url: "https://coverage-compass.policyengine.org",
+  url: "https://policyengine.org/us/coverage-compass",
   applicationCategory: "FinanceApplication",
   operatingSystem: "Any",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
