@@ -1,7 +1,9 @@
 /**
  * The household goes after the # in the address. Browsers never send that part
- * to a server or to the next page. Google Analytics leaves it out of the page
- * address, but records the ? part, where older links keep the household.
+ * to a server or to the next page. Google Analytics records the ? part, where
+ * older links keep the household. It leaves the # part out of most of what it
+ * sends, but on some page loads it sends the whole address when someone comes
+ * Back to the page.
  */
 
 /**
