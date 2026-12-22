@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Household, US_STATES, getStateFromZip } from '@/types';
+import { FORM_ACTION } from '@/lib/householdAddress';
 
 interface HouseholdWizardProps {
   onComplete: (household: Household) => void;
@@ -197,7 +198,7 @@ export default function HouseholdWizard({ onComplete, onBack, onPartialChange }:
 
       <div className="card p-8 animate-fadeIn" key={step}>
         {step === 1 && (
-          <form onSubmit={(e) => { e.preventDefault(); if (step1Valid) goNext(); }}>
+          <form action={FORM_ACTION} onSubmit={(e) => { e.preventDefault(); if (step1Valid) goNext(); }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-2">What&apos;s your ZIP code?</h2>
             <p className="text-sm text-gray-500 mb-6">We use this to find ACA premiums in your area.</p>
             <div className="flex flex-col items-center gap-3">
@@ -274,7 +275,7 @@ export default function HouseholdWizard({ onComplete, onBack, onPartialChange }:
         )}
 
         {step === 3 && (
-          <form onSubmit={(e) => { e.preventDefault(); if (step3Valid) goNext(); }}>
+          <form action={FORM_ACTION} onSubmit={(e) => { e.preventDefault(); if (step3Valid) goNext(); }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-2">How old are you?</h2>
             <p className="text-sm text-gray-500 mb-6" />
             <div className="flex flex-col gap-4">
@@ -338,7 +339,7 @@ export default function HouseholdWizard({ onComplete, onBack, onPartialChange }:
         )}
 
         {step === 4 && (
-          <form onSubmit={(e) => { e.preventDefault(); if (step4Valid) goNext(); }}>
+          <form action={FORM_ACTION} onSubmit={(e) => { e.preventDefault(); if (step4Valid) goNext(); }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-2">What&apos;s your household&apos;s monthly income?</h2>
             <p className="text-sm text-gray-500 mb-6">Before taxes. Add up everyone in the household: wages, self-employment, etc.</p>
             <div className="flex flex-col gap-4">
@@ -456,7 +457,7 @@ export default function HouseholdWizard({ onComplete, onBack, onPartialChange }:
         )}
 
         {step === 6 && hasKids === 'yes' && (
-          <form onSubmit={(e) => { e.preventDefault(); goNext(); }}>
+          <form action={FORM_ACTION} onSubmit={(e) => { e.preventDefault(); goNext(); }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-2">How old are your children?</h2>
             <p className="text-sm text-gray-500 mb-6" />
             <div className="flex flex-col gap-3 max-w-md">

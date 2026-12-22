@@ -4,6 +4,7 @@ import { PolicyEngineShell } from "@policyengine/ui-kit/layout";
 import "@policyengine/ui-kit/styles.css";
 import "./globals.css";
 import Header from "@/components/Header";
+import { moveHouseholdOutOfQuery } from "@/lib/householdAddress";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -84,6 +85,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans antialiased`}>
+        {/* Before Analytics starts, and before the page reads the address. */}
+        <script dangerouslySetInnerHTML={{ __html: `(${moveHouseholdOutOfQuery})()` }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

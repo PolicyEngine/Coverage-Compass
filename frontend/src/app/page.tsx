@@ -6,6 +6,12 @@ import ChangeWizard from '@/components/ChangeWizard';
 import ResultsView from '@/components/ResultsView';
 import { Household, LifeEventType, SimulationResult, LIFE_EVENTS } from '@/types';
 import * as gtag from '@/lib/gtag';
+import {
+  householdParams,
+  moveHouseholdOutOfQuery,
+  reloadOnHouseholdLink,
+  setHouseholdParams,
+} from '@/lib/householdAddress';
 
 interface SavedScenario {
   id: string;
@@ -18,16 +24,16 @@ function appPath(path: string): string {
   return `${process.env.NEXT_PUBLIC_BASE_PATH || ''}${path}`;
 }
 
-function appUrl(path: string): string {
-  return new URL(appPath(path), window.location.origin).toString();
+function shareLink(params: string): string {
+  return new URL(appPath(`#${params}`), window.location.origin).toString();
 }
 
 function newScenarioId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function encodeScenario(household: Household, event: LifeEventType, params: Record<string, unknown>): string {
-  return btoa(JSON.stringify({ h: household, e: event, p: params }));
+function scenarioParams(household: Household, event: LifeEventType, params: Record<string, unknown>): string {
+  return `s=${btoa(JSON.stringify({ h: household, e: event, p: params }))}`;
 }
 
 function decodeScenario(encoded: string): { household: Household; event: LifeEventType; params: Record<string, unknown> } | null {
@@ -109,11 +115,9 @@ export default function Home() {
       const id = newScenarioId();
       setScenarios((prev) => [...prev, { id, event, params, result: data }]);
       setCurrentScenarioId(id);
-      const encoded = encodeScenario(h, event, params);
-      const path = `?s=${encoded}`;
-      const url = appUrl(path);
-      setShareUrl(url);
-      window.history.replaceState({}, '', appPath(path));
+      const link = scenarioParams(h, event, params);
+      setShareUrl(shareLink(link));
+      setHouseholdParams(link);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Something went wrong';
       gtag.trackSimulationError(event, msg);
@@ -128,10 +132,9 @@ export default function Home() {
     setSelectedEvent(s.event);
     setEventParams(s.params);
     setError(null);
-    const encoded = encodeScenario(h, s.event, s.params);
-    const path = `?s=${encoded}`;
-    setShareUrl(appUrl(path));
-    window.history.replaceState({}, '', appPath(path));
+    const link = scenarioParams(h, s.event, s.params);
+    setShareUrl(shareLink(link));
+    setHouseholdParams(link);
   }, []);
 
   const removeScenario = useCallback((id: string) => {
@@ -140,8 +143,8 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const encoded = params.get('s');
+    moveHouseholdOutOfQuery();
+    const encoded = new URLSearchParams(householdParams()).get('s');
     if (encoded) {
       const scenario = decodeScenario(encoded);
       if (scenario) {
@@ -152,6 +155,8 @@ export default function Home() {
       }
     }
   }, [runSimulation]);
+
+  useEffect(reloadOnHouseholdLink, []);
 
   const handleWizardComplete = (h: Household) => {
     setHousehold(h);
@@ -193,7 +198,7 @@ export default function Home() {
     setCurrentScenarioId(null);
     setError(null);
     setShareUrl(null);
-    window.history.replaceState({}, '', window.location.pathname);
+    setHouseholdParams('');
   };
 
   const handleReset = () => {
@@ -205,7 +210,7 @@ export default function Home() {
     setCurrentScenarioId(null);
     setError(null);
     setShareUrl(null);
-    window.history.replaceState({}, '', window.location.pathname);
+    setHouseholdParams('');
   };
 
   const eventLabel = LIFE_EVENTS.find(e => e.type === selectedEvent)?.label;

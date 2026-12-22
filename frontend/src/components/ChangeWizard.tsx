@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Household, LifeEventType, US_STATES, getStateFromZip } from '@/types';
 import * as gtag from '@/lib/gtag';
+import { FORM_ACTION } from '@/lib/householdAddress';
 
 interface ChangeWizardProps {
   household: Household;
@@ -278,6 +279,7 @@ export default function ChangeWizard({ household, onApply, onReset }: ChangeWiza
 
       {step === 2 && eventType && (
         <form
+          action={FORM_ACTION}
           onSubmit={(e) => {
             e.preventDefault();
             if (canApply()) apply();
