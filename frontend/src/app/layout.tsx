@@ -91,7 +91,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <PolicyEngineShell country="us">
+        <PolicyEngineShell country="us" headerProps={{ countries: [] }}>
           <Header />
           <main>{children}</main>
         </PolicyEngineShell>
