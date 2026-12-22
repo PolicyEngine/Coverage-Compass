@@ -4,7 +4,6 @@ import { PolicyEngineShell } from "@policyengine/ui-kit/layout";
 import "@policyengine/ui-kit/styles.css";
 import "./globals.css";
 import Header from "@/components/Header";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,6 +16,8 @@ const assetPath = (path: `/${string}`) => `${basePath}${path}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://policyengine.org"),
+  // Pages reached from here must not get the household in the address.
+  referrer: "strict-origin",
   title: "Coverage Compass | PolicyEngine",
   description:
     "See how life events like income changes, pregnancy, or losing employer coverage affect your ACA marketplace premiums, Medicaid eligibility, and CHIP. Model your household free with PolicyEngine.",
@@ -87,7 +88,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <GoogleAnalytics />
         <PolicyEngineShell country="us">
           <Header />
           <main>{children}</main>
