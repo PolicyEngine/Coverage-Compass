@@ -2,13 +2,17 @@
 
 import hashlib
 import json
+from pathlib import Path
+
 import modal
 
 app = modal.App("healthcare-crossroads-api")
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install("policyengine-us>=1.0.0", "fastapi", "flask", "flask-cors")
+    .pip_install_from_requirements(
+        str(Path(__file__).with_name("requirements.txt"))
+    )
     .add_local_dir("healthcare_crossroads", "/root/healthcare_crossroads")
 )
 
@@ -32,12 +36,16 @@ def simulate(data: dict) -> dict:
     import sys
     sys.path.insert(0, "/root")
 
+    from fastapi.responses import JSONResponse
+
     from healthcare_crossroads.api import (
         create_household_from_request,
         create_event_from_request,
         format_result_for_frontend,
+        request_list,
     )
     from healthcare_crossroads.compare import compare, compare_multiple
+    from healthcare_crossroads.number_inputs import NumberInputError
 
     try:
         cache_key = get_cache_key(data)
@@ -50,7 +58,7 @@ def simulate(data: dict) -> dict:
 
         household = create_household_from_request(data.get("household", {}))
 
-        life_events = data.get("lifeEvents", [])
+        life_events = request_list(data.get("lifeEvents") or [], "lifeEvents")
         single_event = data.get("lifeEvent")
 
         if life_events:
@@ -83,6 +91,8 @@ def simulate(data: dict) -> dict:
             pass
 
         return response
+    except NumberInputError as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
     except ValueError as e:
         return {"error": str(e)}
     except Exception as e:
