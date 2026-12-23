@@ -12,6 +12,7 @@ from .events.base import LifeEvent
 from .events.divorce import Divorce
 from .events.marriage import Marriage
 from .household import Household, Person
+from .number_inputs import read_number_inputs
 
 
 # Healthcare-only variable list. The app surfaces healthcare coverage and
@@ -293,6 +294,9 @@ def _run_simulation(situation: dict[str, Any], year: int) -> tuple[dict[str, flo
     Returns both the aggregated results and the simulation object for
     further per-person analysis.
     """
+    situation = read_number_inputs(
+        situation, Simulation.default_tax_benefit_system_instance
+    )
     sim = Simulation(situation=situation)
     results = {}
 

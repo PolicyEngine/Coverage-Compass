@@ -2,11 +2,13 @@
 
 import hashlib
 import json
+import math
 from dataclasses import dataclass
 from typing import Any, Optional
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from policyengine_core.periods import period
 
 from .aca_data import get_bronze_silver_ratio
 from .compare import CombinedEvent, compare, compare_multiple, run_baseline
@@ -26,6 +28,7 @@ from .events import (
 from .events.base import LifeEvent
 from .household import Household, Person
 from .metadata import get_category, get_label, get_priority
+from .number_inputs import NumberInputError, parse_number_text
 
 app = Flask(__name__)
 CORS(app)
@@ -68,14 +71,54 @@ class IncomeChange(LifeEvent):
         return errors
 
 
+def _number(value: Any, name: str):
+    """Return a request value as a finite number, or say which field isn't one."""
+    number = parse_number_text(value) if isinstance(value, str) else value
+    try:
+        finite = math.isfinite(number)
+    except (TypeError, OverflowError):
+        finite = False
+    if not finite:
+        raise NumberInputError(f"`{name}` must be a number.")
+    return number
+
+
+def _income(data: dict, name: str, default: Optional[float]):
+    """Return an income as a number. A null one stays null: none was given."""
+    value = data.get(name, default)
+    return None if value is None else _number(value, name)
+
+
+def request_list(value: Any, name: str) -> list:
+    """Return a request value that is looped over, or say which field isn't a list."""
+    if not isinstance(value, list):
+        raise NumberInputError(f"`{name}` must be a list.")
+    return value
+
+
+def _ages(data: dict, name: str) -> list:
+    """Return a list of ages as numbers."""
+    ages = request_list(data.get(name, []), name)
+    return [_number(age, f"{name}/{i}") for i, age in enumerate(ages)]
+
+
+def _year(value: Any):
+    """Return the year as it was sent, if the model can read it as a period."""
+    try:
+        period(value)
+    except (TypeError, ValueError) as error:
+        raise NumberInputError("`year` must be a year, such as 2026.") from error
+    return value
+
+
 def create_household_from_request(data: dict) -> Household:
     """Convert frontend household format to backend Household."""
     members = []
 
     # Create head of household
     head = Person(
-        age=data.get("age", 30),
-        employment_income=data.get("income", 0),
+        age=_number(data.get("age", 30), "age"),
+        employment_income=_income(data, "income", 0),
         is_tax_unit_head=True,
         has_esi=data.get("hasESI", False),
     )
@@ -88,8 +131,8 @@ def create_household_from_request(data: dict) -> Household:
 
     if filing_status in ("married_jointly", "married_separately"):
         spouse = Person(
-            age=data.get("spouseAge", data.get("age", 30)),
-            employment_income=data.get("spouseIncome", 0),
+            age=_number(data.get("spouseAge", data.get("age", 30)), "spouseAge"),
+            employment_income=_income(data, "spouseIncome", 0),
             is_tax_unit_spouse=True,
             has_esi=data.get("spouseHasESI", False),
             is_pregnant=pregnant_member == "spouse",
@@ -97,13 +140,13 @@ def create_household_from_request(data: dict) -> Household:
         members.append(spouse)
 
     # Add children
-    for age in data.get("childAges", []):
+    for age in _ages(data, "childAges"):
         members.append(Person(age=age))
 
     return Household(
         state=data.get("state", "CA"),
         members=members,
-        year=data.get("year", 2026),
+        year=_year(data.get("year", 2026)),
         zip_code=data.get("zipCode") or None,
     )
 
@@ -120,15 +163,20 @@ def _divorce_children_leaving(params: dict, household: Household) -> list[int] |
         i for i, m in enumerate(household.members)
         if not m.is_tax_unit_head and not m.is_tax_unit_spouse
     ]
-    keeping = max(0, min(int(params["childrenKeeping"]), len(children_indices)))
+    keeping = int(_number(params["childrenKeeping"], "childrenKeeping"))
+    keeping = max(0, min(keeping, len(children_indices)))
     leaving = children_indices[keeping:]
     return leaving or None
 
 
+def _pregnant_member_index(params: dict) -> int:
+    return int(_number(params.get("pregnantMemberIndex", 0), "pregnantMemberIndex"))
+
+
 def _ending_pregnancy_event(params: dict) -> LifeEvent:
     """Build an ending-pregnancy event, optionally adding newborn children."""
-    member_index = int(params.get("pregnantMemberIndex", 0))
-    newborn_count = int(params.get("newbornCount", 0))
+    member_index = _pregnant_member_index(params)
+    newborn_count = int(_number(params.get("newbornCount", 0), "newbornCount"))
 
     if newborn_count < 0 or newborn_count > 3:
         raise ValueError("Newborn count must be between 0 and 3")
@@ -145,18 +193,18 @@ def _ending_pregnancy_event(params: dict) -> LifeEvent:
 def create_event_from_request(event_type: str, params: dict, household: Household):
     """Convert frontend event type to backend LifeEvent."""
     event_map = {
-        "having_baby": lambda: Pregnancy(member_index=int(params.get("pregnantMemberIndex", 0))),
+        "having_baby": lambda: Pregnancy(member_index=_pregnant_member_index(params)),
         "ending_pregnancy": lambda: _ending_pregnancy_event(params),
         "moving_states": lambda: Move(new_state=params.get("newState", "TX"), new_zip_code=params.get("newZipCode") or None),
         "getting_married": lambda: Marriage(
-            spouse_age=params.get("spouseAge", 30),
-            spouse_employment_income=params.get("spouseIncome", 0),
-            spouse_children=[Person(age=age) for age in params.get("spouseChildAges", [])],
+            spouse_age=_number(params.get("spouseAge", 30), "spouseAge"),
+            spouse_employment_income=_number(params.get("spouseIncome", 0), "spouseIncome"),
+            spouse_children=[Person(age=age) for age in _ages(params, "spouseChildAges")],
             spouse_has_esi=params.get("spouseHasESI", False),
         ),
         "changing_income": lambda: IncomeChange(
-            new_head_income=params.get("newIncome", household.members[0].employment_income),
-            new_spouse_income=params.get("newSpouseIncome"),
+            new_head_income=_income(params, "newIncome", household.members[0].employment_income),
+            new_spouse_income=_income(params, "newSpouseIncome", None),
         ),
         "retiring": lambda: Retirement(),
         "divorce": lambda: Divorce(
@@ -165,7 +213,7 @@ def create_event_from_request(event_type: str, params: dict, household: Househol
         ),
         "pregnancy": lambda: Pregnancy(),
         "unemployment": lambda: Unemployment(
-            unemployment_compensation=params.get("unemploymentBenefits", 15000)
+            unemployment_compensation=_number(params.get("unemploymentBenefits", 15000), "unemploymentBenefits")
         ),
         "medicare_transition": lambda: MedicareTransition(),
         "child_aging_out": lambda: ChildAgingOut(),
@@ -389,7 +437,7 @@ def simulate():
         household = create_household_from_request(data.get("household", {}))
 
         # Support both single event and multiple events
-        life_events = data.get("lifeEvents", [])
+        life_events = request_list(data.get("lifeEvents") or [], "lifeEvents")
         single_event = data.get("lifeEvent")
 
         if life_events:
