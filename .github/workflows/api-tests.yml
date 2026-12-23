@@ -15,6 +15,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      # What modal_app.py installs, at the model version the server runs, plus the test tools.
-      - run: pip install "policyengine-us==VERSION-TO-SET" fastapi flask flask-cors httpx modal==1.6.4 pytest
+      # requirements.txt has the versions the server runs. The rest is for the tests.
+      - run: pip install -r requirements.txt httpx modal==1.6.4 pytest
       - run: python -m pytest tests

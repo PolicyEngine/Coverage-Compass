@@ -1,0 +1,960 @@
+[
+ {
+  "request": {
+   "household": {
+    "state": "CA",
+    "filingStatus": "married_jointly",
+    "age": 35,
+    "income": 60000,
+    "childAges": [
+     4
+    ],
+    "year": 2026,
+    "spouseAge": 33,
+    "spouseIncome": 30000
+   },
+   "lifeEvents": [
+    {
+     "type": "changing_income",
+     "params": {
+      "newIncome": 70000
+     }
+    }
+   ]
+  },
+  "response": {
+   "before": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 32903.15234375,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 12768.94921875,
+      "after": 11772.94921875,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 21732.94921875,
+      "after": 21732.94921875,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 20134.203125,
+      "after": 20134.203125,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "after": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 31907.15234375,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 11772.94921875,
+      "after": 11772.94921875,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 21732.94921875,
+      "after": 21732.94921875,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 20134.203125,
+      "after": 20134.203125,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "diff": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": -996.0
+   },
+   "event": {
+    "name": "Income Change",
+    "description": "Changing Your income: $70,000"
+   },
+   "healthcareBefore": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": "Marketplace"
+     },
+     {
+      "index": 1,
+      "label": "Spouse",
+      "coverage": "Marketplace"
+     },
+     {
+      "index": 2,
+      "label": "Child 1",
+      "coverage": "Marketplace"
+     }
+    ],
+    "summary": {
+     "Marketplace": [
+      "You",
+      "Spouse",
+      "Child 1"
+     ]
+    },
+    "has_ptc": true
+   },
+   "healthcareAfter": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": "Marketplace"
+     },
+     {
+      "index": 1,
+      "label": "Spouse",
+      "coverage": "Marketplace"
+     },
+     {
+      "index": 2,
+      "label": "Child 1",
+      "coverage": "Marketplace"
+     }
+    ],
+    "summary": {
+     "Marketplace": [
+      "You",
+      "Spouse",
+      "Child 1"
+     ]
+    },
+    "has_ptc": true
+   },
+   "acaPremiums": {
+    "before": {
+     "silverGross": 21732.94921875,
+     "silverNet": 8964.0,
+     "bronzeGross": 20134.203125,
+     "bronzeNet": 7365.25390625,
+     "ptc": 12768.94921875,
+     "bronzeIsEstimate": false
+    },
+    "after": {
+     "silverGross": 21732.94921875,
+     "silverNet": 9960.0,
+     "bronzeGross": 20134.203125,
+     "bronzeNet": 8361.25390625,
+     "ptc": 11772.94921875,
+     "bronzeIsEstimate": false
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "household": {
+    "state": "TX",
+    "filingStatus": "single",
+    "age": 29,
+    "income": 24000,
+    "childAges": [
+     2,
+     7
+    ],
+    "year": 2026
+   },
+   "lifeEvents": [
+    {
+     "type": "changing_income",
+     "params": {
+      "newIncome": 34000
+     }
+    }
+   ]
+  },
+  "response": {
+   "before": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 14137.5224609375,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 8275.0205078125,
+      "after": 8275.0205078125,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 0.0,
+      "after": 6148.98681640625,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 6862.98779296875,
+      "after": 6862.98779296875,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 5862.501953125,
+      "after": 5862.501953125,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "after": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 20286.50927734375,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 8275.0205078125,
+      "after": 8275.0205078125,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 6148.98681640625,
+      "after": 6148.98681640625,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 6862.98779296875,
+      "after": 6862.98779296875,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 5862.501953125,
+      "after": 5862.501953125,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "diff": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 6148.98681640625
+   },
+   "event": {
+    "name": "Income Change",
+    "description": "Changing Your income: $34,000"
+   },
+   "healthcareBefore": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": null
+     },
+     {
+      "index": 1,
+      "label": "Child 1",
+      "coverage": "Medicaid"
+     },
+     {
+      "index": 2,
+      "label": "Child 2",
+      "coverage": "Medicaid"
+     }
+    ],
+    "summary": {
+     "Medicaid": [
+      "Child 1",
+      "Child 2"
+     ]
+    },
+    "has_ptc": false
+   },
+   "healthcareAfter": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": "Marketplace"
+     },
+     {
+      "index": 1,
+      "label": "Child 1",
+      "coverage": "Medicaid"
+     },
+     {
+      "index": 2,
+      "label": "Child 2",
+      "coverage": "Medicaid"
+     }
+    ],
+    "summary": {
+     "Marketplace": [
+      "You"
+     ],
+     "Medicaid": [
+      "Child 1",
+      "Child 2"
+     ]
+    },
+    "has_ptc": true
+   },
+   "acaPremiums": {
+    "before": {
+     "silverGross": 6862.98779296875,
+     "silverNet": 6862.98779296875,
+     "bronzeGross": 5862.501953125,
+     "bronzeNet": 5862.501953125,
+     "ptc": 0.0,
+     "bronzeIsEstimate": false
+    },
+    "after": {
+     "silverGross": 6862.98779296875,
+     "silverNet": 714.0009765625,
+     "bronzeGross": 5862.501953125,
+     "bronzeNet": 0.0,
+     "ptc": 6148.98681640625,
+     "bronzeIsEstimate": false
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "household": {
+    "state": "NY",
+    "filingStatus": "married_jointly",
+    "age": 35,
+    "income": 45000,
+    "childAges": [],
+    "year": 2026,
+    "spouseAge": 31,
+    "spouseIncome": 0
+   },
+   "lifeEvents": [
+    {
+     "type": "having_baby",
+     "params": {}
+    }
+   ]
+  },
+  "response": {
+   "before": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 0.0,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 0.0,
+      "after": 5497.9921875,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "after": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 5497.9921875,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 5497.9921875,
+      "after": 5497.9921875,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "diff": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 5497.9921875
+   },
+   "event": {
+    "name": "Pregnancy",
+    "description": "Becoming pregnant (triggers Medicaid pregnancy coverage eligibility)"
+   },
+   "healthcareBefore": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": "Medicaid"
+     },
+     {
+      "index": 1,
+      "label": "Spouse",
+      "coverage": "Medicaid"
+     }
+    ],
+    "summary": {
+     "Medicaid": [
+      "You",
+      "Spouse"
+     ]
+    },
+    "has_ptc": false
+   },
+   "healthcareAfter": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": "Medicaid"
+     },
+     {
+      "index": 1,
+      "label": "Spouse",
+      "coverage": "Medicaid"
+     }
+    ],
+    "summary": {
+     "Medicaid": [
+      "You",
+      "Spouse"
+     ]
+    },
+    "has_ptc": false
+   }
+  }
+ },
+ {
+  "request": {
+   "household": {
+    "state": "FL",
+    "filingStatus": "single",
+    "age": 58,
+    "income": 52000,
+    "childAges": [],
+    "year": 2026,
+    "hasESI": true
+   },
+   "lifeEvents": [
+    {
+     "type": "losing_esi",
+     "params": {}
+    }
+   ]
+  },
+  "response": {
+   "before": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 0.0,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "after": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 0.0,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "diff": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 0.0
+   },
+   "event": {
+    "name": "Losing Health Insurance",
+    "description": "Losing employer-sponsored health insurance"
+   },
+   "healthcareBefore": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": "ESI"
+     }
+    ],
+    "summary": {
+     "ESI": [
+      "You"
+     ]
+    },
+    "has_ptc": false
+   },
+   "healthcareAfter": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": "ESI"
+     }
+    ],
+    "summary": {
+     "ESI": [
+      "You"
+     ]
+    },
+    "has_ptc": false
+   }
+  }
+ },
+ {
+  "request": {
+   "household": {
+    "state": "OH",
+    "filingStatus": "single",
+    "age": 40,
+    "income": 18000,
+    "childAges": [],
+    "year": 2026
+   },
+   "lifeEvents": [
+    {
+     "type": "moving_states",
+     "params": {
+      "newState": "PA"
+     }
+    }
+   ]
+  },
+  "response": {
+   "before": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 7865.7646484375,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 7865.7646484375,
+      "after": 7166.52587890625,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "after": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": 7166.52587890625,
+    "metrics": [
+     {
+      "name": "medicaid",
+      "label": "Medicaid",
+      "before": 7166.52587890625,
+      "after": 7166.52587890625,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip",
+      "label": "CHIP",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 1
+     },
+     {
+      "name": "chip_premium",
+      "label": "chip_premium",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     },
+     {
+      "name": "premium_tax_credit",
+      "label": "Premium Tax Credit (ACA)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "credit",
+      "priority": 1
+     },
+     {
+      "name": "slcsp",
+      "label": "Silver Plan (Gross)",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "aca_premium",
+      "priority": 1
+     },
+     {
+      "name": "lcbp",
+      "label": "lcbp",
+      "before": 0.0,
+      "after": 0.0,
+      "category": "benefit",
+      "priority": 2
+     }
+    ]
+   },
+   "diff": {
+    "netIncome": 0,
+    "totalTax": 0,
+    "totalBenefits": -699.23876953125
+   },
+   "event": {
+    "name": "Move",
+    "description": "Moving to PA"
+   },
+   "healthcareBefore": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": "Medicaid"
+     }
+    ],
+    "summary": {
+     "Medicaid": [
+      "You"
+     ]
+    },
+    "has_ptc": false
+   },
+   "healthcareAfter": {
+    "people": [
+     {
+      "index": 0,
+      "label": "You",
+      "coverage": "Medicaid"
+     }
+    ],
+    "summary": {
+     "Medicaid": [
+      "You"
+     ]
+    },
+    "has_ptc": false
+   }
+  }
+ }
+]

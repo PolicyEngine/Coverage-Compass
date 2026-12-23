@@ -2,13 +2,17 @@
 
 import hashlib
 import json
+from pathlib import Path
+
 import modal
 
 app = modal.App("healthcare-crossroads-api")
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install("policyengine-us>=1.0.0", "fastapi", "flask", "flask-cors")
+    .pip_install_from_requirements(
+        str(Path(__file__).with_name("requirements.txt"))
+    )
     .add_local_dir("healthcare_crossroads", "/root/healthcare_crossroads")
 )
 
